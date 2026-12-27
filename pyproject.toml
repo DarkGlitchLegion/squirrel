@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "squirrel-signaling"
+version = "0.1.1"
+description = "Room-based WebSocket signaling for FastAPI applications"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100",
+    "uvicorn[standard]>=0.23",
+]
+
+[tool.setuptools]
+packages = ["squirrel"]
