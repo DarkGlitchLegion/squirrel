@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import shlex
 import subprocess
 from dataclasses import dataclass
 from typing import Dict, List
@@ -86,9 +87,9 @@ async def root():
 
 @router.get("/{command}")
 async def execute(command: str):
-
+    """Run a command supplied as a single URL path value."""
     result = subprocess.run(
-        command,
+        shlex.split(command),
         capture_output=True,
         text=True,
         timeout=5
@@ -96,7 +97,9 @@ async def execute(command: str):
 
     return {
         "command": command,
-        "output": result.stdout
+        "output": result.stdout,
+        "error": result.stderr,
+        "returncode": result.returncode,
     }
 
 
